@@ -299,7 +299,7 @@ function initPush(){
   const timeout=setTimeout(()=>reject(Error('알림 서비스 연결 시간이 초과됐어요.')),15000);
   window.OneSignalDeferred.push(async os=>{
    try{
-    await os.init({appId:pushConfig,serviceWorkerPath:'/tmg-calendar/push/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/tmg-calendar/push/'},notifyButton:{enable:false},welcomeNotification:{disable:true},autoResubscribe:false,promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false}]}}});
+    await os.init({appId:pushConfig,serviceWorkerPath:'tmg-calendar/push/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/tmg-calendar/push/'},notifyButton:{enable:false},welcomeNotification:{disable:true},autoResubscribe:false,promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false}]}}});
     pushSDK=os;
     os.User.PushSubscription.addEventListener('change',()=>{syncPush().catch(()=>pushStatus('알림 동기화 실패. 다시 시도해 주세요.'))});
     clearTimeout(timeout);resolve(os);
